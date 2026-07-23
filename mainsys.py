@@ -11,7 +11,7 @@ def login():
  
     password = input("Enter your store code: ")
     if password == "1234":
-            print("Welcome to the system!")
+            print(f"Welcome to the system, {username}!")
             return 0
     else:
             print("Incorrect store code.")
@@ -26,7 +26,7 @@ else : #login() == 0:
 while True:
 
     # Function to search for products in the database
-    def search_products(item, quantity):
+    def search_products(item: str, quantity: int):
         import sqlite3
 
         conn = sqlite3.connect(r'C:\Users\Keke\Documents\projects\shoppingsystem\productsdatabase.db')
@@ -65,8 +65,8 @@ while True:
                 print("quantity must be greater than zero.")
                 return None 
             # Check if enough stock is available
-            if results and row[3] >= quantity:
-                new_stock = row[3] - quantity
+            if results[3] >= quantity:
+                new_stock = results[3] - quantity
                 
                 cursor.execute("UPDATE Stock SET Quantity = ? WHERE LOWER(productName) = ?", (new_stock, search_term))
                 conn.commit()
@@ -84,11 +84,11 @@ while True:
             break
         else :
                 quantity = int(input("enter quantity: ")) 
-                products = search_products(item,quantity)
+                products = search_products(item ,quantity )
                 if products:
                     selected = products[0]  # use the first matched product
                     # Append the product name with quantity to items list
-                    items.append(f"{selected[1]} x {quantity}")# product name with quantity  
+                    items.append(f"{selected[1]}:x {quantity}")# product name with quantity  
                     # Append the product price to prices list
                     price = float(selected[2] * quantity)  # product price by quantity
                     prices.append(price)
@@ -130,6 +130,7 @@ while True:
     
     print("-----------YOUR CART-------------")
     print(f"{CustomerID}") 
+    print(f"cashier: {username }")
     print()
     for item, price in zip(items, prices):
         print(f"{item} - R{price}")   

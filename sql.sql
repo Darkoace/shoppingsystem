@@ -457,4 +457,16 @@
  
 -- SELECT * FROM cash;
 
-SELECT * from cash QUERY
+-- SELECT * from cash QUERY
+
+
+-- SELECT name sqlite_master 
+-- WHERE type='table';
+
+
+-- SELECT * FROM PURCHASED_ITEMS QUERY
+
+-- SELECT name From  sqlite_master 
+-- WHERE type = 'table';
+
+SELECT * FROM stock QUERY;
