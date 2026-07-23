@@ -77,34 +77,74 @@ while True:
 
         conn.close()
         return results
+    import sqlite3
 
-    while True :
-        item = input("enter item: ")
-        if item.lower() == "q" or item.lower() == "quit":
-            break
-        else :
-                quantity = int(input("enter quantity: ")) 
-                products = search_products(item ,quantity )
-                if products:
-                    selected = products[0]  # use the first matched product
-                    # Append the product name with quantity to items list
-                    items.append(f"{selected[1]}:x {quantity}")# product name with quantity  
-                    # Append the product price to prices list
-                    price = float(selected[2] * quantity)  # product price by quantity
-                    prices.append(price)
-                    total = price
-                conn = sqlite3.connect(r'C:\Users\Keke\Documents\projects\shoppingsystem\Productsdatabase.db')
-                cursor = conn.cursor()
+# Initialize lists and total before the loop
+items = []
+prices = []
+total = 0.0
+
+while True:
+    item = input("enter item: ")
+    if item.lower() in ("q", "quit"):
+        break
+    else:
+        quantity = int(input("enter quantity: ")) 
+        products = search_products(item, quantity)
+
+        if products:
+            selected = products[0]  # use the first matched product
+
+            # Append product name with quantity to items list
+            items.append(f"{selected[1]} x {quantity}")
+
+            # Calculate product price by quantity
+            price = float(selected[2]) * quantity
+            prices.append(price)
+
+            # Update running total
+            total += price
+
+        # Connect to database
+        conn = sqlite3.connect(r'C:\Users\Keke\Documents\projects\shoppingsystem\Productsdatabase.db')
+        cursor = conn.cursor()
+
+        # Insert the running total (not the list)
+        cursor.execute("INSERT INTO Cash (Amount) VALUES (?)", (total,))
+
+        conn.commit()
+        conn.close()
+
+    # # import sqlite3
+
+    # while True :
         
-                cursor.execute("INSERT INTO Cash (Amount) VALUES (?)", (prices,))
+        # item = input("enter item: ")
+        # if item.lower() == "q" or item.lower() == "quit":
+        #     break
+        # else :
+        #         quantity = int(input("enter quantity: ")) 
+        #         products = search_products(item ,quantity )
+        #         if products:
+        #             selected = products[0]  # use the first matched product
+        #             # Append the product name with quantity to items list
+        #             items.append(f"{selected[1]}x {quantity}");# product name with quantity  
+        #             # Append the product price to prices list
+        #             price = float(selected[2] * quantity);  # product price by quantity
+        #             prices.append(price);
+        #             total += price
+        #         conn = sqlite3.connect(r'C:\Users\Keke\Documents\projects\shoppingsystem\Productsdatabase.db')
+        #         cursor = conn.cursor()
+        
+        #         cursor.execute("INSERT INTO Cash (Amount) VALUES (?)", (total,))
                 
 
-                conn.commit()
-                conn.close()
+                # conn.commit()
+                # conn.close()
     Moneypaid = float(input("enter amount paid: R"))
     itemID = selected[0]
     change = Moneypaid - total;
-    print("change:{change}")
+    print(f"change: R{change}")
     shoppingsytem.change(change)
 
 
